@@ -7,7 +7,7 @@ import pandas as pd
 
 #Unemployment
 headers1 = {'Content-type': 'application/json'}
-data1 = json.dumps({"seriesid": ['LNS14000000'],"startyear":"2020", "endyear":"2026"})
+data1 = json.dumps({"seriesid": ['LNS14000000'],"startyear":"2020", "endyear":"2026","registrationkey":"b250acb2a811468e9632d1efaa3527d1"})
 p1 = requests.post('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=data1, headers=headers1, timeout=30)
 json_data1 = json.loads(p1.text)
 unemployment_data = pd.DataFrame(json_data1['Results']['series'][0]['data'])
@@ -18,7 +18,7 @@ unemployment_data = unemployment_data.sort_values(by=['year', 'period'], ascendi
 
 #Total Nonfarm Employment
 headers2 = {'Content-type': 'application/json'}
-data2 = json.dumps({"seriesid": ['CES0000000001'],"startyear":"2020", "endyear":"2026"})
+data2 = json.dumps({"seriesid": ['CES0000000001'],"startyear":"2020", "endyear":"2026", "registrationkey":"b250acb2a811468e9632d1efaa3527d1"})
 p2 = requests.post('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=data2, headers=headers2, timeout=30)
 json_data2 = json.loads(p2.text)
 nonfarm_employment_data = pd.DataFrame(json_data2['Results']['series'][0]['data'])
@@ -28,7 +28,7 @@ nonfarm_employment_data = nonfarm_employment_data.sort_values(by=['year', 'perio
 
 #Hourly earnings average
 headers3 = {'Content-type': 'application/json'}
-data3 = json.dumps({"seriesid": ['CES0500000003'],"startyear":"2020", "endyear":"2026"})
+data3 = json.dumps({"seriesid": ['CES0500000003'],"startyear":"2020", "endyear":"2026", "registrationkey":"b250acb2a811468e9632d1efaa3527d1"})
 p3 = requests.post('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=data3, headers=headers3, timeout=30)
 json_data3 = json.loads(p3.text)
 hourly_earnings_data = pd.DataFrame(json_data3['Results']['series'][0]['data'])
@@ -38,7 +38,7 @@ hourly_earnings_data = hourly_earnings_data.sort_values(by=['year', 'period'], a
 
 #Hours worked average weekly
 headers4 = {'Content-type': 'application/json'}
-data4 = json.dumps({"seriesid": ['CES0500000002'],"startyear":"2020", "endyear":"2026"})
+data4 = json.dumps({"seriesid": ['CES0500000002'],"startyear":"2020", "endyear":"2026", "registrationkey":"b250acb2a811468e9632d1efaa3527d1"})
 p4 = requests.post('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=data4, headers=headers4, timeout=30)
 json_data4 = json.loads(p4.text)
 hours_worked_data = pd.DataFrame(json_data4['Results']['series'][0]['data'])
