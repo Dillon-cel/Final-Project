@@ -57,4 +57,4 @@ total_data['hourly_earnings'] = pd.to_numeric(total_data['Hourly Earnings'],erro
 total_data['average_weekly_hours_worked'] = pd.to_numeric(total_data['Average Weekly Hours Worked'],errors='coerce')
 total_data = total_data.drop_duplicates(subset=['year', 'period'], keep='last')
 total_data = total_data.sort_values(by=['year', 'period'], ascending=[True, True])
-total_data.to_csv("C:\Users\d1gru\Downloads\Final Tools\Final-Projectbls_data.csv', index=False)
+total_data.to_csv(r'C:\Users\d1gru\Downloads\Final Tools\Final-Projectbls_data.csv', index=False)
