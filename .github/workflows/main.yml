@@ -1,5 +1,5 @@
 name: Initial BLS Data Collection
-
+#this was completly written by ChatGPT I have never coded a Yaml before
 on:
   workflow_dispatch:
 
