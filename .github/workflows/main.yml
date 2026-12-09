@@ -25,7 +25,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run initial BLS data collection
-        run: python initial_data_collection.py
+        run: python Final code draft.py
 
       - name: Commit and push CSV
         run: |
