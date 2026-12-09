@@ -58,5 +58,6 @@ total_data['average_weekly_hours_worked'] = pd.to_numeric(total_data['Average We
 total_data = total_data.drop_duplicates(subset=['year', 'period'], keep='last')
 total_data =total_data[total_data['period'] != 'M13'] #AI Help
 total_data = total_data.sort_values(by=['year', 'period'], ascending=[True, True])
+total_data['date'] = pd.to_datetime(total_data['year'].astype(str) + total_data['period'].str[1:], format='%Y%m')
 total_data.to_csv('bls_data.csv', index=False)
 print("Data has been successfully retrieved and saved to bls_data.csv")
