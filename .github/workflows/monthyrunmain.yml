@@ -27,7 +27,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run monthly BLS update
-        run: python monthly_update.py
+        run: python 'Monthly update.py'
 
       - name: Commit and push updated CSV
         run: |
