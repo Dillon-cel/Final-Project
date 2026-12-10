@@ -1,5 +1,5 @@
 name: Monthly BLS Data Update
-# All done by chatGPT none of this is my own code
+#All of this code was done by ChatGPT I have never coded in Yaml before
 on:
   schedule:
     - cron: '0 15 15 * *'
