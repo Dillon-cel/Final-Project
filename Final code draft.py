@@ -6,7 +6,7 @@ import json
 import plotly.express as px
 import pandas as pd
 
-#Gather Unemployment data
+#Gather Unemployment data, the outline for these imports was taken from the bureau of labor statistics sample api import code
 headers1 = {'Content-type': 'application/json'}
 data1 = json.dumps({"seriesid": ['LNS14000000'],"startyear":"2020", "endyear":"2026", 'registrationkey': os.getenv('sk')})#chat suggested using the github secret to hide my key which I just published to the public in the first iteration
 p1 = requests.post('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=data1, headers=headers1, timeout=30) #this was recomended by chatGPT when debugging to prevent issues if one variable has new data and other don't so it doesn't hang until crashing
@@ -80,7 +80,7 @@ total_data =total_data[total_data['period'] != 'M13'] #ChatGPT suggested M13 to 
 total_data = total_data.sort_values(by=['year', 'period'], ascending=[False, False])
 
 #added a date function to help with the monthly update function and making visuals
-total_data['date'] = pd.to_datetime(total_data['year'].astype(str) + total_data['period'].str[1:], format='%Y%m')
+total_data['date'] = pd.to_datetime(total_data['year'].astype(str) + total_data['period'].str[1:], format='%Y%m') #VS code autofilled the creation of the date
 
 #save as a CSV to GitHub
 total_data.to_csv('bls_data.csv', index=False)
