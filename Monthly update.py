@@ -25,7 +25,7 @@ def monthly_scrape():
     new1 = pd.DataFrame(json_data1['Results']['series'][0]['data'])
     new1 = new1.rename(columns={'value':'Unemployment Rate'})
     new1 = new1[['year','period','Unemployment Rate']]
-    new1 = new1[new1['period'] != 'M13'] #AI Help
+    new1 = new1[new1['period'] != 'M13']
     new1['date'] = pd.to_datetime(new1['year'].astype(str) + new1['period'].str[1:], format='%Y%m')
     new1 = new1.sort_values(by=['date'], ascending=[False])
 
@@ -36,7 +36,7 @@ def monthly_scrape():
     new2 = pd.DataFrame(json_data2['Results']['series'][0]['data'])
     new2 = new2.rename(columns={'value':'Total Nonfarm Employment'})
     new2 = new2[['year','period','Total Nonfarm Employment']]
-    new2 = new2[new2['period'] != 'M13'] #AI Help
+    new2 = new2[new2['period'] != 'M13']
     new2['date'] = pd.to_datetime(new2['year'].astype(str) + new2['period'].str[1:], format='%Y%m')
     new2 = new2.sort_values(by=['date'], ascending=[False])
 
@@ -47,7 +47,7 @@ def monthly_scrape():
     new3 = pd.DataFrame(json_data3['Results']['series'][0]['data'])
     new3 = new3.rename(columns={'value':'Hourly Earnings'})
     new3 = new3[['year','period','Hourly Earnings']]
-    new3 = new3[new3['period'] != 'M13'] #AI Help
+    new3 = new3[new3['period'] != 'M13']
     new3['date'] = pd.to_datetime(new3['year'].astype(str) + new3['period'].str[1:], format='%Y%m')
     new3 = new3.sort_values(by=['date'], ascending=[False])
 
@@ -58,7 +58,7 @@ def monthly_scrape():
     new4 = pd.DataFrame(json_data4['Results']['series'][0]['data'])
     new4 = new4.rename(columns={'value':'Average Weekly Hours Worked'})
     new4 = new4[['year','period','Average Weekly Hours Worked']]
-    new4 = new4[new4['period'] != 'M13'] #AI Help
+    new4 = new4[new4['period'] != 'M13']
     new4['date'] = pd.to_datetime(new4['year'].astype(str) + new4['period'].str[1:], format='%Y%m')
     new4 = new4.sort_values(by=['date'], ascending=[False])
 
