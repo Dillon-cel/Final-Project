@@ -43,7 +43,7 @@ json_data3 = json.loads(p3.text)
 #convert it into a dataframe and rename value to hourly earnings
 hourly_earnings_data = pd.DataFrame(json_data3['Results']['series'][0]['data'])
 hourly_earnings_data = hourly_earnings_data.rename(columns={'value':'Average Hourly Earnings'})
-hourly_earnings_data = hourly_earnings_data[['year','period','Hourly Earnings']]
+hourly_earnings_data = hourly_earnings_data[['year','period','Average Hourly Earnings']]
 
 #sort data by year and period
 hourly_earnings_data = hourly_earnings_data.sort_values(by=['year', 'period'], ascending=[False, False])
