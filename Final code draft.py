@@ -42,7 +42,7 @@ json_data3 = json.loads(p3.text)
 
 #convert it into a dataframe and rename value to hourly earnings
 hourly_earnings_data = pd.DataFrame(json_data3['Results']['series'][0]['data'])
-hourly_earnings_data = hourly_earnings_data.rename(columns={'value':'Hourly Earnings'})
+hourly_earnings_data = hourly_earnings_data.rename(columns={'value':'Average Hourly Earnings'})
 hourly_earnings_data = hourly_earnings_data[['year','period','Hourly Earnings']]
 
 #sort data by year and period
@@ -69,10 +69,10 @@ total_data = pd.merge(total_data, hourly_earnings_data, on=['year', 'period'], h
 total_data = pd.merge(total_data, hours_worked_data, on=['year', 'period'], how='outer')
 
 #I then needed to turn the strings into numeric data so I could use it for calculations and grahing
-total_data['unemployment_rate'] = pd.to_numeric(total_data['Unemployment Rate'],errors='coerce') #chatGPT suggested using Coerce for errors to prevent type errors
-total_data['total_nonfarm_employment'] = pd.to_numeric(total_data['Total Nonfarm Employment'],errors='coerce')
-total_data['hourly_earnings'] = pd.to_numeric(total_data['Hourly Earnings'],errors='coerce')
-total_data['average_weekly_hours_worked'] = pd.to_numeric(total_data['Average Weekly Hours Worked'],errors='coerce')
+total_data['Unemployment Rate'] = pd.to_numeric(total_data['Unemployment Rate'],errors='coerce') #chatGPT suggested using Coerce for errors to prevent type errors
+total_data['Total Nonfarm Employment'] = pd.to_numeric(total_data['Total Nonfarm Employment'],errors='coerce')
+total_data['Average Hourly Earnings'] = pd.to_numeric(total_data['Average Hourly Earnings'],errors='coerce')
+total_data['Average Weekly Hours Worked'] = pd.to_numeric(total_data['Average Weekly Hours Worked'],errors='coerce')
 
 #I then needed to remove peroid M13 yearly averages and needed to drop duplicates
 total_data = total_data.drop_duplicates(subset=['year', 'period'], keep='last')
