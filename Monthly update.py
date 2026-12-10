@@ -45,8 +45,8 @@ def monthly_scrape():
     p3 = requests.post('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=data3, headers=headers3)
     json_data3 = json.loads(p3.text)
     new3 = pd.DataFrame(json_data3['Results']['series'][0]['data'])
-    new3 = new3.rename(columns={'value':'Hourly Earnings'})
-    new3 = new3[['year','period','Hourly Earnings']]
+    new3 = new3.rename(columns={'value':'Average Hourly Earnings'})
+    new3 = new3[['year','period','Average Hourly Earnings']]
     new3 = new3[new3['period'] != 'M13']
     new3['date'] = pd.to_datetime(new3['year'].astype(str) + new3['period'].str[1:], format='%Y%m')
     new3 = new3.sort_values(by=['date'], ascending=[False])
@@ -72,10 +72,10 @@ def monthly_scrape():
     new_data = new_data.head(1) #Chat
 
     #Here I convert the new variables into numerics so they match with the rest of the csv and I can use them for functions
-    new_data['unemployment_rate'] = pd.to_numeric(new_data['Unemployment Rate'],errors='coerce')
-    new_data['total_nonfarm_employment'] = pd.to_numeric(new_data['Total Nonfarm Employment'],errors='coerce')
-    new_data['hourly_earnings'] = pd.to_numeric(new_data['Hourly Earnings'],errors='coerce')
-    new_data['average_weekly_hours_worked'] = pd.to_numeric(new_data['Average Weekly Hours Worked'],errors='coerce')
+    new_data['Unemployment Rate'] = pd.to_numeric(new_data['Unemployment Rate'],errors='coerce')
+    new_data['Total Nonfarm Employment'] = pd.to_numeric(new_data['Total Nonfarm Employment'],errors='coerce')
+    new_data['Average Hourly Earnings'] = pd.to_numeric(new_data['Average Hourly Earnings'],errors='coerce')
+    new_data['Average Weekly Hours Worked'] = pd.to_numeric(new_data['Average Weekly Hours Worked'],errors='coerce')
 
     #drop duplicates for the total_data, sort it, and create a new_date variable so I can compare it to the most recent date in the csv
     total_data = total_data.drop_duplicates(subset=['year', 'period', 'date'], keep='last')
