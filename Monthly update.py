@@ -26,7 +26,7 @@ def monthly_scrape():
     new1 = new1.rename(columns={'value':'Unemployment Rate'})
     new1 = new1[['year','period','Unemployment Rate']]
     new1 = new1[new1['period'] != 'M13']
-    new1['date'] = pd.to_datetime(new1['year'].astype(str) + new1['period'].str[1:], format='%Y%m')
+    new1['date'] = pd.to_datetime(new1['year'].astype(str) + new1['period'].str[1:], format='%Y%m') #same as before autofilled by VS code
     new1 = new1.sort_values(by=['date'], ascending=[False])
 
     headers2 = {'Content-type': 'application/json'}
