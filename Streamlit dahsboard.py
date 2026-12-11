@@ -75,5 +75,6 @@ st.dataframe(filtered_data)
 st.download_button(label = 'Export Data', data = 'csv', file_name = "BLS_Economic_Data.csv")
 
 st.subheader('Notes')
-st.caption(This dashboard was created by a master student final project. AI helped debug and write certian code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics
-(https://data.bls.gov/toppicks?survey=bls))
+
+st.caption("This dashboard was created by a master's student final project. AI helped debug and write certian code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics
+(https://data.bls.gov/toppicks?survey=bls)")
