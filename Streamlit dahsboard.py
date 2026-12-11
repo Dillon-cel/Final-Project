@@ -44,7 +44,7 @@ stchart3 = st.plotly_chart(chart3)
 
 #I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
 total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * total_data['Average Weekly Hours Worked']
-chart4 = px.bar(total_data, x ='M-Y' , y='Seasonally Adjusted $', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date'})
-chart4.update_layout(tickvals=[750,1000,1250,1500])
+chart4 = px.bar(total_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
+tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4)
 
