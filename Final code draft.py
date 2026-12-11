@@ -18,7 +18,7 @@ unemployment_data = unemployment_data.rename(columns={'value':'Unemployment Rate
 unemployment_data = unemployment_data[['year','period','Unemployment Rate']]
 
 #sort the data by year and period
-unemployment_data = unemployment_data.sort_values(by=['year', 'period'], ascending=[False, False])
+unemployment_data = unemployment_data.sort_values(by=['year', 'period'], ascending=[True, True])
 
 
 #Gather Nonfarm Employment
@@ -32,7 +32,7 @@ nonfarm_employment_data = pd.DataFrame(json_data2['Results']['series'][0]['data'
 nonfarm_employment_data = nonfarm_employment_data.rename(columns={'value':'Total Nonfarm Employment'})
 nonfarm_employment_data = nonfarm_employment_data[['year','period','Total Nonfarm Employment']]
 #sort the data by year and period
-nonfarm_employment_data = nonfarm_employment_data.sort_values(by=['year', 'period'], ascending=[False, False])
+nonfarm_employment_data = nonfarm_employment_data.sort_values(by=['year', 'period'], ascending=[True, True])
 
 #Gather hourly earnings average
 headers3 = {'Content-type': 'application/json'}
@@ -46,7 +46,7 @@ hourly_earnings_data = hourly_earnings_data.rename(columns={'value':'Average Hou
 hourly_earnings_data = hourly_earnings_data[['year','period','Average Hourly Earnings']]
 
 #sort data by year and period
-hourly_earnings_data = hourly_earnings_data.sort_values(by=['year', 'period'], ascending=[False, False])
+hourly_earnings_data = hourly_earnings_data.sort_values(by=['year', 'period'], ascending=[True, True])
 
 #Gather hours worked average weekly
 headers4 = {'Content-type': 'application/json'}
@@ -60,7 +60,7 @@ hours_worked_data = hours_worked_data.rename(columns={'value':'Average Weekly Ho
 hours_worked_data = hours_worked_data[['year','period','Average Weekly Hours Worked']]
 
 #sort data by year and period
-hours_worked_data = hours_worked_data.sort_values(by=['year', 'period'], ascending=[False, False])
+hours_worked_data = hours_worked_data.sort_values(by=['year', 'period'], ascending=[True, True])
 
 
 #this coded merges the before data frames into one with peroid, year, unemployment, nonfarm employment, hourly earnings, and hours worked data
@@ -77,10 +77,11 @@ total_data['Average Weekly Hours Worked'] = pd.to_numeric(total_data['Average We
 #I then needed to remove peroid M13 yearly averages and needed to drop duplicates
 total_data = total_data.drop_duplicates(subset=['year', 'period'], keep='last')
 total_data =total_data[total_data['period'] != 'M13'] #ChatGPT suggested M13 to not mess with the rest and I agreed that it would be very difficult to work with it otherwise
-total_data = total_data.sort_values(by=['year', 'period'], ascending=[False, False])
+
 
 #added a date function to help with the monthly update function and making visuals
 total_data['date'] = pd.to_datetime(total_data['year'].astype(str) + total_data['period'].str[1:], format='%Y%m') #VS code autofilled the creation of the date
+total_data = total_data.sort_values(by=['date'], ascending=[True])
 
 #save as a CSV to GitHub
 total_data.to_csv('bls_data.csv', index=False)
