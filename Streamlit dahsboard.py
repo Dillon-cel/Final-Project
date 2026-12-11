@@ -24,7 +24,7 @@ total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
 total_data['year'] = total_data['date'].dt.year
 years = sorted(total_data['year'].unique(), reverse = True)
 select_year = st.selectbox('Select Year',['All Years'] + years)
-if selected_year == 'All Years':
+if select_year == 'All Years':
   filtered_data=total_data
 else:
   filtered_data = total_data [total_data['year'] == select_year]
