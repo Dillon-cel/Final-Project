@@ -20,10 +20,14 @@ st.caption("(worthy of an A)")
 total_data['date'] = pd.to_datetime(total_data['date'])
 total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
 
+#I wanted to add a year dropdown and ChatGPT walked me through how to do it
 total_data['year'] = total_data['date'].dt.year
 years = sorted(total_data['year'].unique(), reverse = True)
-select_year = st.selectbox('Select Year', years)
-filtered_data = total_data[total_data['year'] ==select_year]
+select_year = st.selectbox('Select Year',['All Years'] + years)
+if selected_year == 'All Years':
+  filtered_data=total_data
+else:
+  filtered_data = total_data [total_data['year'] == select_year]
 
 
 
