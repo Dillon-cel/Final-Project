@@ -25,11 +25,10 @@ total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
 total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * total_data['Average Weekly Hours Worked']
 
 latest = total_data.sort_values('date').iloc[-1]#chatGPT helped me with iloc
-col1, col2, col3 = st.columns(3)
+col1, col2, col3, col4, col5 = st.columns(3)
 with col1: st.metric(label='Latest Unemployment Rates', value = f"{latest['Unemployment Rate']:,.1f}%")#and gave this one as an example so I could do the rest
-with col2: st.metric(label = 'Latest Nonfarm Employment Data',value =f'{latest['Total Nonfarm Employment']:,.0f}k')
+with col2: st.metric(label = 'Latest Nonfarm Employment Data',value =f'{latest['Total Nonfarm Employment']:,.0f}')
 with col3:st.metric(label = 'Latest Average Hourly Earnings Data', value = f'${latest['Average Hourly Earnings']:,.2f}')
-col4,col5 = st.columns(2)
 with col4:st.metric(label='Latest Average Hourly Income Data',value = f'{latest['Average Weekly Hours Worked']:,.1f}')
 with col5:st.metric(label='Latest Weekly Income Data', value = f'${latest['Average Weekly Income']:,.2f}')
 
