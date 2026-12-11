@@ -12,7 +12,7 @@ from plotly.subplots import make_subplots
 
 #https://www.geeksforgeeks.org/python/a-beginners-guide-to-streamlit/
 #https://plotly.com/python/getting-started/
-]
+
 
 st.set_page_config(layout="wide")
 total_data = pd.read_csv('bls_data.csv')
