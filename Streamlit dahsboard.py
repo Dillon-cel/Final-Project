@@ -12,6 +12,7 @@ from plotly.subplots import make_subplots
 
 #https://www.geeksforgeeks.org/python/a-beginners-guide-to-streamlit/
 #https://plotly.com/python/getting-started/
+]
 
 st.set_page_config(layout="wide")
 total_data = pd.read_csv('bls_data.csv')
@@ -19,6 +20,17 @@ st.title("Dillon's Epic Economics Dashboard")
 st.caption("(worthy of an A)")
 total_data['date'] = pd.to_datetime(total_data['date'])
 total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
+
+#I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
+total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * total_data['Average Weekly Hours Worked']
+
+latest = total_data.sort_values('date').iloc[-1]#chatGPT helped me with iloc
+col1, col2, col3, col4, col5 = st.columns(5)
+with col1: st.metric(label='Latest Unemployment Rates', value = f"{latest['Unemployment Rate]:,.1f}%")#and gave this one as an example so I could do the rest
+with col2: st.metric(label = 'Latest Nonfarm Employment Data',value =f'{latest['Total Nonfarm Employment']:,.2f}k'
+with col3:st.metric(label = 'Latest Average Hourly Earnings Data', value = f'${latest['Average Hourly Earnings']:,.2f}'
+With col4:st.metric(label='Latest Average Hourly Income Data',value = f'{latest['Average Weekly Hours Worked']:,.1}'
+With col5:st.metric(lable='Latest Weekly Income Data', value = f'${latest['Average Weekly Income']:,.2f}'
 
 #I wanted to add a year dropdown and ChatGPT walked me through how to do it
 total_data['year'] = total_data['date'].dt.year
@@ -28,7 +40,6 @@ if select_year == 'All Years':
   filtered_data=total_data
 else:
   filtered_data = total_data [total_data['year'] == select_year]
-
 
 
 #Unemployment chart, titled, labled, and sent to streamlit
@@ -54,7 +65,6 @@ chart3.update_layout(legend=dict(x=1.0,y=1.1,orientation='h'))
 stchart3 = st.plotly_chart(chart3)
 
 #I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
-filtered_data['Average Weekly Income'] = filtered_data['Average Hourly Earnings'] * filtered_data['Average Weekly Hours Worked']
 chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
 tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4)
