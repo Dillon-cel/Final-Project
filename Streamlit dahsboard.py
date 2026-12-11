@@ -69,5 +69,5 @@ chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Aver
 tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4)
 
-st.download_button(label = 'Export Data', data = filtered_data)
+st.download_button(label = 'Export Data', data = csv, file_name = "BLS_Economic_Data.csv")
 
