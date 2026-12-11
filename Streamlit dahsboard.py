@@ -16,7 +16,7 @@ from plotly.subplots import make_subplots
 total_data = pd.read_csv('bls_data.csv')
 st.title("Dillon's Epic Economics Dashboard")
 st.caption("(worthy of an A)")
-st.set_page_config(layout="wide", page_icon=":material/analytics")
+st.set_page_config(layout="wide")
 total_data['date'] = pd.to_datetime(total_data['date'])
 total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
 
