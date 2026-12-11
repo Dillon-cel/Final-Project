@@ -37,6 +37,7 @@ chart3.update_layout(title_text='Average Hourly Wage Compared to Average Hours W
 chart3.update_xaxes(title_text='Date')
 chart3.update_yaxes(title_text='Average Earnings per Hour (Seasonally Adjusted $)' ,secondary_y = False)
 chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',range=[30,40],ticktext=['30','32','34','36','38','40'],secondary_y=True)
+chart3.update_layout(height=800, width=1100,legend=dict(x=0.95,y=1.0,orientation='h')
 
 #save it to streamlit
 stchart3 = st.plotly_chart(chart3)
