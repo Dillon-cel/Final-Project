@@ -13,6 +13,7 @@ from plotly.subplots import make_subplots
 #https://www.geeksforgeeks.org/python/a-beginners-guide-to-streamlit/
 #https://plotly.com/python/getting-started/
 
+st.set_page_config(layout="wide")
 total_data = pd.read_csv('bls_data.csv')
 st.title("Dillon's Epic Economics Dashboard")
 st.caption("(worthy of an A)")
@@ -36,6 +37,7 @@ chart3.update_layout(title_text='Average Hourly Wage Compared to Average Hours W
 chart3.update_xaxes(title_text='Date')
 chart3.update_yaxes(title_text='Average Earnings per Hour (Seasonally Adjusted $)',secondary_y = False)
 chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',secondary_y=True)
+chart3.update_yaxes(range_y = [30,40],secondary_y=True)
 #save it to streamlit
 stchart3 = st.plotly_chart(chart3)
 
