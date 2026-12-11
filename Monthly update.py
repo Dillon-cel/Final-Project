@@ -27,7 +27,7 @@ def monthly_scrape():
     new1 = new1[['year','period','Unemployment Rate']]
     new1 = new1[new1['period'] != 'M13']
     new1['date'] = pd.to_datetime(new1['year'].astype(str) + new1['period'].str[1:], format='%Y%m') #same as before autofilled by VS code
-    new1 = new1.sort_values(by=['date'], ascending=[False])
+    new1 = new1.sort_values(by=['date'], ascending=[True])
 
     headers2 = {'Content-type': 'application/json'}
     data2 = json.dumps({"seriesid": ['CES0000000001'],"startyear":str(year_today), "endyear":str(year_today), "registrationkey":os.getenv('sk')})
@@ -38,7 +38,7 @@ def monthly_scrape():
     new2 = new2[['year','period','Total Nonfarm Employment']]
     new2 = new2[new2['period'] != 'M13']
     new2['date'] = pd.to_datetime(new2['year'].astype(str) + new2['period'].str[1:], format='%Y%m')
-    new2 = new2.sort_values(by=['date'], ascending=[False])
+    new2 = new2.sort_values(by=['date'], ascending=[True])
 
     headers3 = {'Content-type': 'application/json'}
     data3 = json.dumps({"seriesid": ['CES0500000003'],"startyear":str(year_today), "endyear":str(year_today), "registrationkey":os.getenv('sk')})
@@ -49,7 +49,7 @@ def monthly_scrape():
     new3 = new3[['year','period','Average Hourly Earnings']]
     new3 = new3[new3['period'] != 'M13']
     new3['date'] = pd.to_datetime(new3['year'].astype(str) + new3['period'].str[1:], format='%Y%m')
-    new3 = new3.sort_values(by=['date'], ascending=[False])
+    new3 = new3.sort_values(by=['date'], ascending=[True])
 
     headers4 = {'Content-type': 'application/json'}
     data4 = json.dumps({"seriesid": ['CES0500000002'],"startyear":str(year_today), "endyear":str(year_today), "registrationkey":os.getenv('sk')})
@@ -60,13 +60,13 @@ def monthly_scrape():
     new4 = new4[['year','period','Average Weekly Hours Worked']]
     new4 = new4[new4['period'] != 'M13']
     new4['date'] = pd.to_datetime(new4['year'].astype(str) + new4['period'].str[1:], format='%Y%m')
-    new4 = new4.sort_values(by=['date'], ascending=[False])
+    new4 = new4.sort_values(by=['date'], ascending=[True])
 
     #once again I merge the data together and sort it
     new_data = pd.merge(new1, new2, on=['year', 'period', 'date'], how='inner')
     new_data = pd.merge(new_data, new3, on=['year', 'period', 'date'], how='inner')
     new_data = pd.merge(new_data, new4, on=['year', 'period', 'date'], how='inner')
-    new_data = new_data.sort_values(by=['date'], ascending=[False])
+    new_data = new_data.sort_values(by=['date'], ascending=[True])
     
     #here I take only the newest row, the .head function was suggested by ChatGPT to grab only the row we need
     new_data = new_data.head(1) #Chat
@@ -79,7 +79,7 @@ def monthly_scrape():
 
     #drop duplicates for the total_data, sort it, and create a new_date variable so I can compare it to the most recent date in the csv
     total_data = total_data.drop_duplicates(subset=['year', 'period', 'date'], keep='last')
-    total_data = total_data.sort_values(by=['date'], ascending=[False])
+    total_data = total_data.sort_values(by=['date'], ascending=[True])
     new_data = new_data.head(1)
     new_date = new_data['date'].iloc[0] #ChatGPT wrote the .iloc[code] to grab the top date avaible in new_data so it is the most recent date so we can compare it to the csv
 
@@ -88,7 +88,7 @@ def monthly_scrape():
         #if it is then we use concat to combine the new_data dataframe into the total_data dataframe, VS code suggested concat I wanted to use merge (which is wrong)
         total_data = pd.concat([new_data, total_data], ignore_index=True)
         #remove duplicates to ensure that we don't add a month twice and sort
-        total_data = total_data.sort_values(by=['date'], ascending=[False])
+        total_data = total_data.sort_values(by=['date'], ascending=[True])
         total_data = total_data.drop_duplicates(subset=['year', 'period', 'date'], keep='last')
         #save it over the old csv
         total_data.to_csv('bls_data.csv', index=False)
