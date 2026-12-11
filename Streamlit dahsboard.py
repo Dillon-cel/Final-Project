@@ -36,7 +36,7 @@ chart3.add_trace(go.Scatter(x=total_data['M-Y'], y= total_data['Average Weekly H
 chart3.update_layout(title_text='Average Hourly Wage Compared to Average Hours Worked')
 chart3.update_xaxes(title_text='Date')
 chart3.update_yaxes(title_text='Average Earnings per Hour (Seasonally Adjusted $)' ,secondary_y = False)
-chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',range=[30,40],secondary_y=True)
+chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',range=[30,40]ticktext=['30','32','34','36','38','40'],,secondary_y=True)
 
 #save it to streamlit
 stchart3 = st.plotly_chart(chart3)
