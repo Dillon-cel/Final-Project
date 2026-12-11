@@ -24,7 +24,7 @@ total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
 #I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
 total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * total_data['Average Weekly Hours Worked']
 
-latest = total_data.sort_values('date').iloc[-1]#chatGPT helped me with iloc
+latest = total_data.sort_values('date').iloc[-1]#chatGPT helped me with iloc, and the st.colums(5)
 col1, col2, col3, col4, col5 = st.columns(5)
 with col1: st.metric(label='Latest Unemployment Rates', value = f"{latest['Unemployment Rate']:,.1f}%")#and gave this one as an example so I could do the rest
 with col2: st.metric(label = 'Latest Nonfarm Employment Data',value =f'{latest['Total Nonfarm Employment']:,.0f}')
@@ -58,11 +58,11 @@ chart3.add_trace(go.Scatter(x=filtered_data['M-Y'], y= filtered_data['Average We
 chart3.update_layout(title_text='Average Hourly Wage Compared to Average Hours Worked')
 chart3.update_xaxes(title_text='Date')
 chart3.update_yaxes(title_text='Average Earnings per Hour (Seasonally Adjusted $)' ,secondary_y = False)
-chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',range=[30,40],ticktext=['30','32','34','36','38','40'],secondary_y=True)
+chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',range=[30,40],ticktext=['30','32','34','36','38','40'],secondary_y=True) #chatGPT helped with the ticktext, tickvals, and range
 #save it to streamlit
 stchart3 = st.plotly_chart(chart3)
 
-#I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
+#Here is the chart from the data I gathered above, I wanted to see the average weekly income on a graph, if I had inflation stats I could comapre them as well
 chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
 tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4)
@@ -70,6 +70,7 @@ stchart4 = st.plotly_chart(chart4)
 st.title('Raw Data')
 st.dataframe(filtered_data)
 
+# I could not make this by myself, when I did i really messed it up, turned out eveything needed quotations, ChatGPT helped, this creates a download button so people can export the data from the sheet
 st.download_button(label = 'Export Data', data = 'csv', file_name = "BLS_Economic_Data.csv")
 
 st.subheader('Notes')
