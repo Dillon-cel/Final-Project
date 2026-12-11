@@ -20,19 +20,26 @@ st.caption("(worthy of an A)")
 total_data['date'] = pd.to_datetime(total_data['date'])
 total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
 
+total_data['year'] = total_data['date'].dt.year
+years = sorted(total_data['year'].unque(), reverse = True)
+select_year = st.selectbox('Select Year', years)
+filtered_data = total_data[total_data['year'] ==select_year
+
+
+
 #Unemployment chart, titled, labled, and sent to streamlit
-chart1 = px.line(total_data, x='M-Y', y='Unemployment Rate', title='Unemployment Rate Over Time', labels={'M-Y':'Date', 'unemployment_rate':'Unemployment Rate (%)'})
+chart1 = px.line(filtered_data, x='M-Y', y='Unemployment Rate', title='Unemployment Rate Over Time', labels={'M-Y':'Date', 'unemployment_rate':'Unemployment Rate (%)'})
 stchart1 = st.plotly_chart(chart1)
 
 #Nonfarm employment chart named and sent to streamlit
-chart2 = px.line(total_data, x=total_data['M-Y'], y=total_data['Total Nonfarm Employment'], title='Total Nonfarm Employment Over Time', labels={'M-Y':'Date', 'total_nonfarm_employment':'Total Nonfarm Employment (in thousands)'})
+chart2 = px.line(filtered_data, x=filtered_data['M-Y'], y=filtered_data['Total Nonfarm Employment'], title='Total Nonfarm Employment Over Time', labels={'M-Y':'Date', 'total_nonfarm_employment':'Total Nonfarm Employment (in thousands)'})
 stchart2 = st.plotly_chart(chart2)
 
 # Here I watned to make a two y axis chart comparing hours weekly to average hourly pay, I got the outline for this code from https://plotly.com/python/multiple-axes/
 chart3 = make_subplots(specs=[[{"secondary_y":True}]]) 
 #I assign them to secondary or not y axis, give them a x which is the same for both and I rename the variables to look pretty
-chart3.add_trace(go.Scatter(x=total_data['M-Y'], y = total_data['Average Hourly Earnings'], name ='Hourly Earnings'), secondary_y=False,)
-chart3.add_trace(go.Scatter(x=total_data['M-Y'], y= total_data['Average Weekly Hours Worked'], name = 'Weekly Hours'), secondary_y=True,)
+chart3.add_trace(go.Scatter(x=filtered_data['M-Y'], y = filtered_data['Average Hourly Earnings'], name ='Hourly Earnings'), secondary_y=False,)
+chart3.add_trace(go.Scatter(x=filtered_data['M-Y'], y= filtered_data['Average Weekly Hours Worked'], name = 'Weekly Hours'), secondary_y=True,)
 chart3.update_layout(title_text='Average Hourly Wage Compared to Average Hours Worked')
 chart3.update_xaxes(title_text='Date')
 chart3.update_yaxes(title_text='Average Earnings per Hour (Seasonally Adjusted $)' ,secondary_y = False)
@@ -43,8 +50,8 @@ chart3.update_layout(legend=dict(x=1.0,y=1.1,orientation='h'))
 stchart3 = st.plotly_chart(chart3)
 
 #I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
-total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * total_data['Average Weekly Hours Worked']
-chart4 = px.bar(total_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
+filtered_data['Average Weekly Income'] = filtered_data['Average Hourly Earnings'] * filtered_data['Average Weekly Hours Worked']
+chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
 tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4)
 
