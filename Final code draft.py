@@ -63,7 +63,7 @@ hours_worked_data = hours_worked_data[['year','period','Average Weekly Hours Wor
 hours_worked_data = hours_worked_data.sort_values(by=['year', 'period'], ascending=[True, True])
 
 
-#this coded merges the before data frames into one with peroid, year, unemployment, nonfarm employment, hourly earnings, and hours worked data
+#this code merges the before data frames into one with period, year, unemployment, nonfarm employment, hourly earnings, and hours worked data
 total_data = pd.merge(unemployment_data, nonfarm_employment_data, on=['year', 'period'], how='outer')
 total_data = pd.merge(total_data, hourly_earnings_data, on=['year', 'period'], how='outer')
 total_data = pd.merge(total_data, hours_worked_data, on=['year', 'period'], how='outer')
@@ -74,7 +74,7 @@ total_data['Total Nonfarm Employment'] = pd.to_numeric(total_data['Total Nonfarm
 total_data['Average Hourly Earnings'] = pd.to_numeric(total_data['Average Hourly Earnings'],errors='coerce')
 total_data['Average Weekly Hours Worked'] = pd.to_numeric(total_data['Average Weekly Hours Worked'],errors='coerce')
 
-#I then needed to remove peroid M13 yearly averages and needed to drop duplicates
+#I then needed to remove period M13 yearly averages and needed to drop duplicates
 total_data = total_data.drop_duplicates(subset=['year', 'period'], keep='last')
 total_data =total_data[total_data['period'] != 'M13'] #ChatGPT suggested M13 to not mess with the rest and I agreed that it would be very difficult to work with it otherwise
 
