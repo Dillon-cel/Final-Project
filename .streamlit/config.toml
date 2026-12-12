@@ -1,0 +1,8 @@
+import streamlit as st
+
+[theme]
+base = 'light'
+primaryColor='mintCream'
+backgroundColor = 'white'
+secondaryBackgroundColor='darkSeaGreen'
+baseRadius='full'
