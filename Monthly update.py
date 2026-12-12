@@ -1,4 +1,4 @@
-#ChatGPT and VS Code helped debug and I point out where ChatGPT helped with something the first time
+#ChatGPT and VS Code autofill and ChatGPT helped code and debug. I will cite where chatGPT is used for the first time (there is a lot of code used more than once) and autofill will be covered in the paper.
 import os
 import numpy
 import requests
