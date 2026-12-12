@@ -25,7 +25,7 @@ total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * to
 
 latest = total_data.sort_values('date').iloc[-1]#chatGPT helped me with iloc, and the st.colums(5)
 col1, col2, col3, col4, col5 = st.columns(5)
-with col1: st.metric(label='Latest Unemployment Rates', value = f"{latest['Unemployment Rate']:,.1f}%")#and gave this one as an example so I could do the rest
+with col1: st.metric(label='Latest Unemployment Rates', value = f"{latest['Unemployment Rate']:,.1f}%")#ChatGPT gave me this one as an example so I could do the rest
 with col2: st.metric(label = 'Latest Nonfarm Employment Data',value =f'{latest['Total Nonfarm Employment']:,.0f}')
 with col3:st.metric(label = 'Latest Average Hourly Earnings Data', value = f'${latest['Average Hourly Earnings']:,.2f}')
 with col4:st.metric(label='Latest Average Hourly Income Data',value = f'{latest['Average Weekly Hours Worked']:,.1f}')
@@ -57,7 +57,7 @@ chart3.add_trace(go.Scatter(x=filtered_data['M-Y'], y= filtered_data['Average We
 chart3.update_layout(title_text='Average Hourly Wage Compared to Average Hours Worked')
 chart3.update_xaxes(title_text='Date')
 chart3.update_yaxes(title_text='Average Earnings per Hour (Seasonally Adjusted $)' ,secondary_y = False)
-chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',range=[30,40],ticktext=['30','32','34','36','38','40'],secondary_y=True) #chatGPT helped with the ticktext, tickvals, and range
+chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Adjusted)',range=[30,40],ticktext=['30','32','34','36','38','40'],secondary_y=True) #chatGPT helped with the ticktext, tickvals, and range but they did not work
 #save it to streamlit
 stchart3 = st.plotly_chart(chart3)
 
@@ -66,15 +66,18 @@ chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Aver
 tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4,theme='streamlit')
 
+#Create a dataframe of the full data on the end of the page
 st.title('Raw Data')
 st.dataframe(filtered_data)
 
-# I could not make this by myself, when I did i really messed it up, turned out eveything needed quotations, ChatGPT helped, this creates a download button so people can export the data from the sheet
-def tocsv(filtered_data):
+#used google to find how to turn a df to a csv so other people can download it
+def tocsv(filtered_data):#googled to get this code
   return filtered_data.to_csv(index = False)
 csv1 = tocsv(filtered_data)
+#ChatGPT was supposed to help me create the downlaod button and did it very wrong so I had to go back and fix it
 st.download_button(label = 'Export Data', data = csv1 , file_name = "BLS_Economic_Data.csv")
 
+#citations and notes
 st.subheader('Notes')
 
 st.caption("This dashboard was created by a master's student final project. AI helped debug and write certian code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics.")
