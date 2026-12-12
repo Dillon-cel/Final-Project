@@ -12,13 +12,14 @@ from plotly.subplots import make_subplots
 
 #https://www.geeksforgeeks.org/python/a-beginners-guide-to-streamlit/
 #https://plotly.com/python/getting-started/
-
+#here I set up the look of the page, title, subheader, and open the csv
 st.set_page_config(layout="wide")
 total_data = pd.read_csv('bls_data.csv')
 st.title("Dillon's Epic Economics Dashboard")
 st.caption("(worthy of an A)")
+#created a new variable for date as a time and month year for the chart
 total_data['date'] = pd.to_datetime(total_data['date'])
-total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')
+total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')#ChatGPT turned it into a string for month and year
 
 #I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
 total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * total_data['Average Weekly Hours Worked']
