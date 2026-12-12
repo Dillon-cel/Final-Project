@@ -44,7 +44,7 @@ else:
 
 
 #Unemployment chart, titled, labeled, and sent to streamlit
-chart1 = px.line(filtered_data, x='M-Y', y='Unemployment Rate', title='Unemployment Rate Over Time', labels={'M-Y':'Date', 'unemployment_rate':'Unemployment Rate (%)'})
+chart1 = px.line(filtered_data, x='M-Y', y='Unemployment Rate', title='Unemployment Rate Over Time', labels={'M-Y':'Date', 'Unemployment Rate':'Unemployment Rate (%)'})
 stchart1 = st.plotly_chart(chart1)
 
 #Nonfarm employment chart named and sent to streamlit
@@ -64,7 +64,7 @@ chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Ad
 stchart3 = st.plotly_chart(chart3)
 
 #Here is the chart from the data I gathered above, I wanted to see the average weekly income on a graph, if I had inflation stats I could compare them as well
-chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
+chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Average Weekly Income (Seasonally Adjusted $)'})
 tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4,theme='streamlit')
 
