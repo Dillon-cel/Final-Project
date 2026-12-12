@@ -28,7 +28,7 @@ total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * to
 latest = total_data.sort_values('date').iloc[-1]#chatGPT helped me with iloc, and the st.colums(5)
 col1, col2, col3, col4, col5 = st.columns(5)
 with col1: st.metric(label='Latest Unemployment Rates', value = f"{latest['Unemployment Rate']:,.1f}%")#ChatGPT gave me this one as an example so I could do the rest
-with col2: st.metric(label = 'Latest Nonfarm Employment Data',value =f'{latest['Total Nonfarm Employment']:,.0f}')
+with col2: st.metric(label = 'Latest Nonfarm Employment Data (thousands)',value =f'{latest['Total Nonfarm Employment']:,.0f}')
 with col3:st.metric(label = 'Latest Average Hourly Earnings Data', value = f'${latest['Average Hourly Earnings']:,.2f}')
 with col4:st.metric(label='Latest Average Hours Worked Weekly Data',value = f'{latest['Average Weekly Hours Worked']:,.1f}')
 with col5:st.metric(label='Latest Weekly Income Data', value = f'${latest['Average Weekly Income']:,.2f}')
@@ -83,4 +83,8 @@ st.download_button(label = 'Export Data', data = csv1 , file_name = "BLS_Economi
 st.subheader('Notes')
 
 st.caption("This dashboard was created for a master's student's final project. AI helped debug and write certain code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics.")
-st.caption("https://data.bls.gov/toppicks?survey=bls")
+st.caption("U.S. Bureau of Labor Statistics. (n.d.). Current Population Survey (CPS). https://www.bls.gov/cps/ 
+
+U.S. Bureau of Labor Statistics. (n.d.). Current Employment Statistics (CES). https://www.bls.gov/ces/ 
+
+U.S. Bureau of Labor Statistics. (n.d.). Consumer Price Index (CPI). https://www.bls.gov/cpi/")
