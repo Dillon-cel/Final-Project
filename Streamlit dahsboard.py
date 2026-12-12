@@ -71,7 +71,7 @@ st.title('Raw Data')
 st.dataframe(filtered_data)
 
 # I could not make this by myself, when I did i really messed it up, turned out eveything needed quotations, ChatGPT helped, this creates a download button so people can export the data from the sheet
-st.download_button(label = 'Export Data', data = 'csv', file_name = "BLS_Economic_Data.csv")
+st.download_button(label = 'Export Data', data = filtered_data, file_name = "BLS_Economic_Data.csv")
 
 st.subheader('Notes')
 
