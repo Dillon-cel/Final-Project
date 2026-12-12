@@ -9,7 +9,7 @@ import schedule
 from datetime import date
 import streamlit as st
 from plotly.subplots import make_subplots
-
+#ChatGPT and VS Code autofill and ChatGPT helped code and debug. I will cite where chatGPT is used and autofill will be covered in the paper.
 #https://www.geeksforgeeks.org/python/a-beginners-guide-to-streamlit/
 #https://plotly.com/python/getting-started/
 #here I set up the look of the page, title, subheader, and open the csv
