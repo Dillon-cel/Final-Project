@@ -1,5 +1,5 @@
 #https://docs.streamlit.io/develop/concepts/configuration/theming-customize-colors-and-borders
-
+#change the background colors to be pretty
 [theme]
 base = 'light'
 primaryColor='white'
