@@ -24,6 +24,7 @@ total_data['M-Y'] = total_data['date'].dt.strftime('%B %Y')#ChatGPT turned it in
 #I want to make a new variable here which will be average weekly earnings by multiplying average hours a week and hourly wage
 total_data['Average Weekly Income'] = total_data['Average Hourly Earnings'] * total_data['Average Weekly Hours Worked']
 
+#wanted to create a few frames to show what the latest data is saying
 latest = total_data.sort_values('date').iloc[-1]#chatGPT helped me with iloc, and the st.colums(5)
 col1, col2, col3, col4, col5 = st.columns(5)
 with col1: st.metric(label='Latest Unemployment Rates', value = f"{latest['Unemployment Rate']:,.1f}%")#ChatGPT gave me this one as an example so I could do the rest
