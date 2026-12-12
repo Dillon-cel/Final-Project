@@ -83,4 +83,7 @@ st.download_button(label = 'Export Data', data = csv1 , file_name = "BLS_Economi
 st.subheader('Notes')
 
 st.caption("This dashboard was created for a master's student's final project. AI helped debug and write certain code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics.")
-
+st.caption("U.S. Bureau of Labor Statistics (n.d.) Unemployment Rate [LNS1400000], https://data.bls.gov/toppicks?survey=bls ")
+st.caption("U.S. Bureau of Labor Statistics (n.d.) All employees, thousdands, total nonfarm, seasonally adjusted [CES0000000001], https://data.bls.gov/toppicks?survey=bls")
+st.caption("U.S. Bureau of Labor Statistics. (n.d.) Average weekly hours of all employees, total private, seasonally adjusted [CES0500000002], https://data.bls.gov/toppicks?survey=bls")
+st.caption("U.S. Bureau of Labor Statistics. (n.d.) Average hourly earnings of all employees, total private, seasonally adjusted [	CES0500000003], https://data.bls.gov/toppicks?survey=bls")
