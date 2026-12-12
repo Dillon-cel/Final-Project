@@ -43,7 +43,7 @@ else:
   filtered_data = total_data [total_data['year'] == select_year]
 
 
-#Unemployment chart, titled, labled, and sent to streamlit
+#Unemployment chart, titled, labeled, and sent to streamlit
 chart1 = px.line(filtered_data, x='M-Y', y='Unemployment Rate', title='Unemployment Rate Over Time', labels={'M-Y':'Date', 'unemployment_rate':'Unemployment Rate (%)'})
 stchart1 = st.plotly_chart(chart1)
 
@@ -51,7 +51,7 @@ stchart1 = st.plotly_chart(chart1)
 chart2 = px.line(filtered_data, x=filtered_data['M-Y'], y=filtered_data['Total Nonfarm Employment'], title='Total Nonfarm Employment Over Time', labels={'M-Y':'Date', 'total_nonfarm_employment':'Total Nonfarm Employment (in thousands)'})
 stchart2 = st.plotly_chart(chart2)
 
-# Here I watned to make a two y axes chart comparing hours weekly to average hourly pay, I got the outline for this code from https://plotly.com/python/multiple-axes/
+# Here I wanted to make a two-axis chart comparing hours weekly to average hourly pay, I got the outline for this code from https://plotly.com/python/multiple-axes/
 chart3 = make_subplots(specs=[[{"secondary_y":True}]]) 
 #I assign them to secondary or not y axes, give them a x which is the same for both and I rename the variables to look pretty
 chart3.add_trace(go.Scatter(x=filtered_data['M-Y'], y = filtered_data['Average Hourly Earnings'], name ='Hourly Earnings'), secondary_y=False,)
@@ -63,12 +63,12 @@ chart3.update_yaxes(title_text = 'Average Hours Worked Eaach Week (Seasonally Ad
 #save it to streamlit
 stchart3 = st.plotly_chart(chart3)
 
-#Here is the chart from the data I gathered above, I wanted to see the average weekly income on a graph, if I had inflation stats I could comapre them as well
+#Here is the chart from the data I gathered above, I wanted to see the average weekly income on a graph, if I had inflation stats I could compare them as well
 chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
 tickvals=[750,1000,1250,1500]
 stchart4 = st.plotly_chart(chart4,theme='streamlit')
 
-#Create a dataframe of the full data on the end of the page
+#Create a dataframe of the full data at the end of the page
 st.title('Raw Data')
 st.dataframe(filtered_data)
 
@@ -76,11 +76,11 @@ st.dataframe(filtered_data)
 def tocsv(filtered_data):#googled to get this code
   return filtered_data.to_csv(index = False)
 csv1 = tocsv(filtered_data)
-#ChatGPT was supposed to help me create the downlaod button and did it very wrong so I had to go back and fix it
+#ChatGPT was supposed to help me create the download button and did it very wrong so I had to go back and fix it
 st.download_button(label = 'Export Data', data = csv1 , file_name = "BLS_Economic_Data.csv")
 
 #citations and notes
 st.subheader('Notes')
 
-st.caption("This dashboard was created by a master's student final project. AI helped debug and write certian code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics.")
+st.caption("This dashboard was created for a master's student's final project. AI helped debug and write certain code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics.")
 st.caption("https://data.bls.gov/toppicks?survey=bls")
