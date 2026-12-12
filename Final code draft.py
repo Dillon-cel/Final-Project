@@ -5,7 +5,7 @@ import requests
 import json
 import plotly.express as px
 import pandas as pd
-
+#https://www.bls.gov/developers/api_python.htm
 #Gather Unemployment data, the outline for these imports was taken from the bureau of labor statistics sample api import code
 headers1 = {'Content-type': 'application/json'}
 data1 = json.dumps({"seriesid": ['LNS14000000'],"startyear":"2020", "endyear":"2026", 'registrationkey': os.getenv('sk')})#chat suggested using the github secret to hide my key which I just published to the public in the first iteration
