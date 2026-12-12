@@ -13,7 +13,8 @@ from plotly.subplots import make_subplots
 #https://www.geeksforgeeks.org/python/a-beginners-guide-to-streamlit/
 #https://plotly.com/python/getting-started/
 
-
+theme.base = "light"
+theme.primaryColor = "mintCream"
 st.set_page_config(layout="wide")
 total_data = pd.read_csv('bls_data.csv')
 st.title("Dillon's Epic Economics Dashboard")
