@@ -48,7 +48,7 @@ chart1 = px.line(filtered_data, x='M-Y', y='Unemployment Rate', title='Unemploym
 stchart1 = st.plotly_chart(chart1)
 
 #Nonfarm employment chart named and sent to streamlit
-chart2 = px.line(filtered_data, x=filtered_data['M-Y'], y=filtered_data['Total Nonfarm Employment'], title='Total Nonfarm Employment Over Time', labels={'M-Y':'Date', 'total_nonfarm_employment':'Total Nonfarm Employment (in thousands)'})
+chart2 = px.line(filtered_data, x=filtered_data['M-Y'], y=filtered_data['Total Nonfarm Employment'], title='Total Nonfarm Employment Over Time', labels={'M-Y':'Date', 'Total Nonfarm Employment':'Total Nonfarm Employment (in thousands)'})
 stchart2 = st.plotly_chart(chart2)
 
 # Here I wanted to make a two-axis chart comparing hours weekly to average hourly pay, I got the outline for this code from https://plotly.com/python/multiple-axes/
