@@ -2,7 +2,7 @@ name: Monthly BLS Data Update
 #All of this code was done by ChatGPT I have never coded in Yaml before
 on:
   schedule:
-    - cron: '0 15 15 * *'
+    - cron: '0 15 25 * *'
   workflow_dispatch:
 
 permissions:
