@@ -83,8 +83,4 @@ st.download_button(label = 'Export Data', data = csv1 , file_name = "BLS_Economi
 st.subheader('Notes')
 
 st.caption("This dashboard was created for a master's student's final project. AI helped debug and write certain code marked in the GitHub. Coding is very difficult but I stand upon this dashboard not broken or defeated but a victor despite the odds. All of the data was gathered using an API from the U.S. Bureau of Labor Statistics.")
-st.caption("U.S. Bureau of Labor Statistics. (n.d.). Current Population Survey (CPS). https://www.bls.gov/cps/ 
 
-U.S. Bureau of Labor Statistics. (n.d.). Current Employment Statistics (CES). https://www.bls.gov/ces/ 
-
-U.S. Bureau of Labor Statistics. (n.d.). Consumer Price Index (CPI). https://www.bls.gov/cpi/")
