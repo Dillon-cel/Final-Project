@@ -51,9 +51,9 @@ stchart1 = st.plotly_chart(chart1)
 chart2 = px.line(filtered_data, x=filtered_data['M-Y'], y=filtered_data['Total Nonfarm Employment'], title='Total Nonfarm Employment Over Time', labels={'M-Y':'Date', 'total_nonfarm_employment':'Total Nonfarm Employment (in thousands)'})
 stchart2 = st.plotly_chart(chart2)
 
-# Here I watned to make a two y axis chart comparing hours weekly to average hourly pay, I got the outline for this code from https://plotly.com/python/multiple-axes/
+# Here I watned to make a two y axes chart comparing hours weekly to average hourly pay, I got the outline for this code from https://plotly.com/python/multiple-axes/
 chart3 = make_subplots(specs=[[{"secondary_y":True}]]) 
-#I assign them to secondary or not y axis, give them a x which is the same for both and I rename the variables to look pretty
+#I assign them to secondary or not y axes, give them a x which is the same for both and I rename the variables to look pretty
 chart3.add_trace(go.Scatter(x=filtered_data['M-Y'], y = filtered_data['Average Hourly Earnings'], name ='Hourly Earnings'), secondary_y=False,)
 chart3.add_trace(go.Scatter(x=filtered_data['M-Y'], y= filtered_data['Average Weekly Hours Worked'], name = 'Weekly Hours'), secondary_y=True,)
 chart3.update_layout(title_text='Average Hourly Wage Compared to Average Hours Worked')
