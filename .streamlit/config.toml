@@ -6,9 +6,3 @@ primaryColor='white'
 backgroundColor = 'mintCream'
 secondaryBackgroundColor='darkSeaGreen'
 baseRadius='full'
-showWidegetBorder=true
-borderColor='darkSeaGreen'
-
-[theme.chartCategoricalColors]
-base='light'
-primaryColor='darkSeaGreen'
