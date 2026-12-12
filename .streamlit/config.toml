@@ -1,7 +1,7 @@
 
 [theme]
 base = 'light'
-primaryColor='mintCream'
-backgroundColor = 'white'
+primaryColor='white'
+backgroundColor = 'mintCream'
 secondaryBackgroundColor='darkSeaGreen'
 baseRadius='full'
