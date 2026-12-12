@@ -1,4 +1,4 @@
-https://docs.streamlit.io/develop/concepts/configuration/theming-customize-colors-and-borders
+#https://docs.streamlit.io/develop/concepts/configuration/theming-customize-colors-and-borders
 
 [theme]
 base = 'light'
