@@ -64,7 +64,7 @@ stchart3 = st.plotly_chart(chart3)
 #Here is the chart from the data I gathered above, I wanted to see the average weekly income on a graph, if I had inflation stats I could comapre them as well
 chart4 = px.bar(filtered_data, x ='M-Y' , y='Average Weekly Income', title='Average Weekly Income',range_y=[750,1500],labels={'M-Y':'Date','Average Weekly Income':'Seasonally Adjusted $'})
 tickvals=[750,1000,1250,1500]
-stchart4 = st.plotly_chart(chart4)
+stchart4 = st.plotly_chart(chart4,theme='streamlit')
 
 st.title('Raw Data')
 st.dataframe(filtered_data)
